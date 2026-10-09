@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Custom Input Popup</title>
+
+    <style>
+        /* Dark background behind the popup */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Popup box */
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            width: 300px;
+        }
+
+        .modal-content input {
+            width: 100%;
+            box-sizing: border-box;
+            margin: 10px 0;
+            padding: 8px;
+        }
+
+        .modal-content button {
+            padding: 8px 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button onclick="openInputPopup()">Ask for Input</button>
+
+    <!-- Popup -->
+    <div id="inputModal" class="modal">
+        <div class="modal-content">
+
+            <h3>Enter a value</h3>
+
+            <input
+                type="text"
+                id="userInput"
+                placeholder="Enter something..."
+            >
+
+            <button onclick="submitInput()">Submit</button>
+
+        </div>
+    </div>
+
+
+    <script>
+
+
+    </script>
+
+</body>
+</html>

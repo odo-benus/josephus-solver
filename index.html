@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"></html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title></title>
+    <link rel="stylesheet" href="style.css">
+    <meta name="Josephus Javascript" content="xd">
+</head>
+
+<body style="display: block;">
+<div class="main_content">
+
+    <div class="main_column">
+        <div class="header_column">
+            <h3>Proof</h3>
+        </div>
+
+        <div class="content_column">
+            <div id="player_circle">
+                <div id="player_numbers"></div>
+                <div id="player_counters"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="main_column">
+        <div class="header_column">
+            <h3>Solution</h3>
+        </div>
+
+        <div class="content_column">
+            <div id="player_circle_solution">
+                <div id="player_numbers_solution"></div>
+            </div>
+        </div>
+    </div>
+
+</div>
+<div class="footer_container">
+    <div class="footer_row">
+        <div class="column_left" >
+                <p><span >Volume: <input
+                        type="range"
+                        id="volume-control"
+                        min="0"
+                        max="100"
+                        value="25"
+                        step="1"
+                ></span></p>
+        </div>     
+        <div class="column">
+                <p><span id="numPlayers_text"></span> &nbsp;  <span id="Interval_text"></span></p>       
+                <p><span id="Solution_text"></span></p>
+
+                
+        </div>    
+    </div>
+    <button class="solve_button" onclick="openInputPopup()">Solve New</button>
+</div>
+
+
+
+<!-- Popup -->
+<div id="inputModal" class="modal">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal()">×</button>
+        
+        <h2>Josephus Solver</h2>
+        <img src="./images/circle.png">
+
+        <label for="numPlayers">Number of Players</label>
+        <input
+            type="number"
+            id="numPlayers"
+            required
+            placeholder="Enter number of players"
+        >
+        <span class="error" id="numPlayersError"></span>
+
+        <label for="Interval">Elimination Interval</label>
+        <input
+            type="number"
+            id="Interval"
+            required
+            placeholder="Enter interval of eliminations"
+        >
+        <span class="error" id="intervalError"></span>
+
+        <label for="numSurvivors">Number of Survivors</label>
+        <input
+            type="number"
+            id="numSurvivors"
+            required
+            placeholder="Enter number of survivors"
+        >
+        <span class="error" id="numSurvivorsError"></span>
+        <button class="solve" onclick="submitInput()">Solve</button>
+
+    </div>
+</div>
+<script src="index.js"></script>   
+
+</body>
+
+</html>

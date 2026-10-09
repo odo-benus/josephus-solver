@@ -1,0 +1,748 @@
+
+/*! HTML5 Boilerplate v9.0.1 | MIT License | https://html5boilerplate.com/ */
+
+/* main.css 3.0.0 | MIT License | https://github.com/h5bp/main.css#readme */
+/*
+ * What follows is the result of much research on cross-browser styling.
+ * Credit left inline and big thanks to Nicolas Gallagher, Jonathan Neal,
+ * Kroc Camen, and the H5BP dev community and team.
+ */
+
+/* ==========================================================================
+   Base styles: opinionated defaults
+   ========================================================================== */
+
+html {
+  color: #222;
+  font-size: 1em;
+  line-height: 1.4;
+}
+
+/*
+ * Remove text-shadow in selection highlight:
+ * https://twitter.com/miketaylr/status/12228805301
+ *
+ * Customize the background color to match your design.
+ */
+
+::-moz-selection {
+  background: #b3d4fc;
+  text-shadow: none;
+}
+
+::selection {
+  background: #b3d4fc;
+  text-shadow: none;
+}
+
+/*
+ * A better looking default horizontal rule
+ */
+
+hr {
+  display: block;
+  height: 1px;
+  border: 0;
+  border-top: 1px solid #ccc;
+  margin: 1em 0;
+  padding: 0;
+}
+
+/*
+ * Remove the gap between audio, canvas, iframes,
+ * images, videos and the bottom of their containers:
+ * https://github.com/h5bp/html5-boilerplate/issues/440
+ */
+
+audio,
+canvas,
+iframe,
+img,
+svg,
+video {
+  vertical-align: middle;
+}
+
+/*
+ * Remove default fieldset styles.
+ */
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/*
+ * Allow only vertical resizing of textareas.
+ */
+
+textarea {
+  resize: vertical;
+}
+
+/* ==========================================================================
+   Author's custom styles
+   ========================================================================== */
+
+/* ==========================================================================
+   Helper classes
+   ========================================================================== */
+
+/*
+ * Hide visually and from screen readers
+ */
+
+.hidden,
+[hidden] {
+  display: none !important;
+}
+
+/*
+ * Hide only visually, but have it available for screen readers:
+ * https://snook.ca/archives/html_and_css/hiding-content-for-accessibility
+ *
+ * 1. For long content, line feeds are not interpreted as spaces and small width
+ *    causes content to wrap 1 word per line:
+ *    https://medium.com/@jessebeach/beware-smushed-off-screen-accessible-text-5952a4c2cbfe
+ */
+
+.visually-hidden {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
+  /* 1 */
+}
+
+/*
+ * Extends the .visually-hidden class to allow the element
+ * to be focusable when navigated to via the keyboard:
+ * https://www.drupal.org/node/897638
+ */
+
+.visually-hidden.focusable:active,
+.visually-hidden.focusable:focus {
+  clip: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  position: static;
+  white-space: inherit;
+  width: auto;
+}
+
+/*
+ * Hide visually and from screen readers, but maintain layout
+ */
+
+.invisible {
+  visibility: hidden;
+}
+
+/*
+ * Clearfix: contain floats
+ *
+ * The use of `table` rather than `block` is only necessary if using
+ * `::before` to contain the top-margins of child elements.
+ */
+
+.clearfix::before,
+.clearfix::after {
+  content: "";
+  display: table;
+}
+
+.clearfix::after {
+  clear: both;
+}
+
+/* ==========================================================================
+   EXAMPLE Media Queries for Responsive Design.
+   These examples override the primary ('mobile first') styles.
+   Modify as content requires.
+   ========================================================================== */
+
+@media print,
+  (min-resolution: 1.25dppx),
+  (min-resolution: 120dpi) {
+  /* Style adjustments for high resolution devices */
+}
+
+/* ==========================================================================
+   Print styles.
+   Inlined to avoid the additional HTTP request:
+   https://www.phpied.com/delay-loading-your-print-css/
+   ========================================================================== */
+
+@media print {
+  *,
+  *::before,
+  *::after {
+    background: #fff !important;
+    color: #000 !important;
+    /* Black prints faster */
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+@media screen and (max-width: 400px) {
+  .content_column {
+     min-height: 200px;
+  }
+}
+
+  a,
+  a:visited {
+    text-decoration: underline;
+  }
+
+  a[href]::after {
+    content: " (" attr(href) ")";
+  }
+
+  abbr[title]::after {
+    content: " (" attr(title) ")";
+  }
+
+  /*
+   * Don't show links that are fragment identifiers,
+   * or use the `javascript:` pseudo protocol
+   */
+  a[href^="#"]::after,
+  a[href^="javascript:"]::after {
+    content: "";
+  }
+
+  pre {
+    white-space: pre-wrap !important;
+  }
+
+  pre,
+  blockquote {
+    border: 1px solid #999;
+    page-break-inside: avoid;
+  }
+
+  tr,
+  img {
+    page-break-inside: avoid;
+  }
+
+  p,
+  h2,
+  h3 {
+    orphans: 3;
+    widows: 3;
+
+  }
+
+  h2,
+  h3 {
+    page-break-after: avoid;
+  }
+}
+
+/*end of boilerplate template */
+
+@media screen and (max-width: 800px) {
+  .column {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+    .main_content {
+        flex-direction: column;
+    }
+
+    .main_column {
+        width: 100%;
+        flex: none;
+    }
+
+    .main_column:first-child {
+        border-right: none;
+        border-bottom: 3px solid white;
+    }
+
+    .content_column {
+        height: max(300px, 80vw);
+    }
+
+    .modal-content {
+        padding: 14px 18px;
+    }
+
+    .modal-content img {
+        width: 42px;
+        margin-bottom: 8px;
+    }
+
+    .modal-content h2 {
+        margin-bottom: 8px;
+    }
+
+    .modal-content label {
+        margin-top: 8px;
+    }
+
+    .modal-content .solve {
+        margin-top: 12px;
+    }
+}
+
+h2 {
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 1.875em;
+}
+
+h3 {
+    font-family:'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: clamp(12px, 2.5vw, 36px);
+}
+
+
+.column {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.column_left {
+    flex: 1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-right: 3px solid;
+}
+
+.main_content {
+    display: flex;
+    width: 100%;
+    border-bottom: 3px solid white;
+}
+
+.main_column {
+    flex: 1;
+    min-width: 0;
+}
+
+.main_column:first-child {
+    border-right: 3px solid white;
+}
+
+.header_column {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+    background-color: hsl(172, 75%, 34%);
+    border-bottom: 3px solid white;
+    box-sizing: border-box;
+    min-height: 25px;
+    height: 5.5vw;
+}
+
+.content_column {
+    width: 100%;
+    aspect-ratio: 11 / 9;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #999e9d;
+    box-sizing: border-box;
+}
+
+.footer_row {
+    display: flex;
+    color: hwb(0 100% 0%);
+    font-size: 1em;
+    justify-content: center; 
+    align-items: center;
+    text-align: left;
+    line-height: 0;
+    background-color: hsl(172, 75%, 34%);
+    border-bottom: 3px solid;
+    padding-left: 5px;
+    padding-right: 5px;
+    padding-top: 6px;
+    padding-bottom: 6px;
+    width: 100%;
+    box-sizing: border-box;
+   
+}
+
+.footer_row .column_left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer_row .column {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    min-width: 0;
+}
+
+.footer_row .column p {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    line-height: 1;      
+    margin: 0;
+    padding-left: calc(15% + 8px);
+}
+
+.footer_row .column p + p {
+    margin-top: 8px;
+}
+
+.modal {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: safe center;
+    padding: 16px;
+    box-sizing: border-box;
+    z-index: 1000;
+    overflow-y: auto;
+}
+
+/* Popup box */
+.modal-content {
+    background: #015c5c;
+    padding: clamp(18px, 4vw, 24px);
+    border-radius: 12px;
+    width: min(100%, 380px);
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    position: relative;
+    color:#fff;
+    text-align: center;
+}
+
+.modal-content h2 {
+    margin: 0 30px 12px;
+    font-size: clamp(1.25rem, 5vw, 2rem);
+}
+
+.modal-content img {
+    display: block;
+    width: clamp(48px, 16%, 72px);
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto 16px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+
+    border: none;
+    background: none;
+
+    font-size: 24px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+.modal-close:hover {
+    color: red;
+}
+
+.modal-content input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 8px;
+}
+
+input[type=number] {
+  margin-top: 0;
+  border: 2px solid white;
+  background-color: #015c5c;
+  color: white;
+}
+
+.modal-content label {
+    display: block;
+    text-align: left;
+    margin-top: 8px;
+    margin-bottom: 2px;
+    font-size: 1.2rem;
+    font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+.modal-content .error {
+    display: block;
+    color: #ff2e2e;
+    font-size: 0.80rem;
+    text-align: left;
+    min-height: 0;
+    margin-bottom: 20px;
+}
+
+.solve {
+    background-color: #33d49f;
+    border-radius: 6px;
+    border-style: none;
+    box-sizing: border-box;
+    color: #676b6a;
+    font-size: clamp(0.45em, 2vw, 1em);
+    font-family: "Inter UI","SF Pro Display",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen,Ubuntu,Cantarell,"Open Sans","Helvetica Neue",sans-serif;
+    padding: 0.5rem 1.8rem;
+    font-weight: 600;
+    text-align: center;
+    text-shadow: rgba(0, 0, 0, 0.25) 0 3px 8px;
+    width: 100%;
+    height: 100%;
+    margin-top: 10px;
+  }
+
+.footer_container {
+    position: relative;
+}
+
+.solve:hover {
+  box-shadow: rgba(112, 219, 160, 0.5) 0 1px 16px;
+  transition-duration: .1s;
+}
+
+.solve_button {
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%, -108%);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-color: #33d49f;
+    border-radius: 6px;
+    border-style: none;
+    box-sizing: border-box;
+
+    color: #676b6a;
+    font-size: clamp(0.45em, 1.5vw, 1em);
+    font-family: "Inter UI","SF Pro Display",-apple-system,BlinkMacSystemFont,
+                 "Segoe UI",Roboto,Oxygen,Oxygen-Sans,Cantarell,
+                 "Open Sans","Helvetica Neue",sans-serif;
+
+    width: 15%;
+    height: 95%;
+
+    padding: 0 1.8rem;
+
+    font-weight: 600;
+    text-align: center;
+    text-shadow: rgba(0, 0, 0, 0.25) 0 3px 8px;
+}
+
+.solve_button:hover {
+  box-shadow: rgba(112, 219, 160, 0.5) 0 1px 16px;
+  transition-duration: .1s;
+}
+
+#player_circle {
+    position: relative;
+    width: min(90%, 70vh);
+    aspect-ratio: 1 / 1;
+}
+
+#player_circle_solution {
+    position: relative;
+    width: min(90%, 70vh);
+    aspect-ratio: 1 / 1;
+}
+
+
+.player {
+    position: absolute;
+    width: 9.8%;
+    height: auto;
+    text-align: center;
+    transform: translate(-50%, -50%);
+    font-size: 0.65em;
+}
+
+.player-number {
+    position: absolute;
+    z-index: 100;
+    transform: translate(-10%, -40%);
+    color: rgb(145, 142, 142);
+    font-size: clamp(0.45em, 2vw, 1em);
+    font-weight: 600;
+    font-family: Tahoma, Geneva, Verdana, sans-serif;
+    text-shadow: 1px 1px 0.5px #ffffffcc;
+    
+}
+
+#player_numbers_solution {
+    position: absolute;
+    inset: 0;
+    z-index: 100;
+    color: rgb(145, 142, 142);
+    font-size: clamp(0.45em, 2vw, 1em);
+    font-weight: 600;
+    font-family: Tahoma, Geneva, Verdana, sans-serif;
+    text-shadow: 1px 1px 0.5px #ffffffcc;
+
+    
+}
+
+.player-number-solution {
+    position: absolute;
+    z-index: 100;
+}
+
+.counter {
+    position: absolute;
+    width: 8%;
+    aspect-ratio: 1 / 1;
+
+    display: none;
+    transform: translate(-50%, -150%);
+
+    z-index: 200;
+    pointer-events: none;
+}
+
+.counter img {
+    position: absolute;
+
+    left: 50%;
+    top: 35%;
+
+    width: 60%;
+    height: 100%;
+
+    object-fit: contain;
+
+    transform: translate(-50%, -50%);
+
+    z-index: 201;
+    display: block;
+}
+
+.counter span {
+    position: absolute;
+
+    left: 50%;
+    top: 42%;
+
+    transform: translate(-50%, -50%);
+
+    color: #F7EF8A;
+    font-size: clamp(0.5em, 2vw, 0.85em);
+    font-weight: 800;
+    font-family: Lucida, Copperplate, Tahoma, Geneva, Verdana, fantasy;
+
+    z-index: 202;
+}
+
+.counter.eliminating span {
+    color: red;
+}
+
+.player_solution {
+    position: absolute;
+    width: 8%;
+    height: auto;
+    text-align: center;
+    font-size: clamp(0.45em, 2vw, 0.85em);
+}
+
+.player span {
+    display: block;
+}
+
+.player_solution span {
+    display: block;
+}
+
+.player img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.player_solution img {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.player_solution .knight {
+    width: 100%;
+    transform: translate(-28%, -25%);
+}
+
+.player_solution .grave {
+    width: 100%;
+    transform: translate(-28%, -25%);
+}
+
+#player_counters {
+    position: absolute;
+    inset: 0;
+    z-index: 200;
+    pointer-events: none;
+}
+
+#Solution_text {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    box-sizing: border-box;
+}
+
+
+#volume-control {
+    appearance: none;
+    -webkit-appearance: none;
+    background: #ccc;
+    height: 3px;
+    width: 75px;
+    border-radius: 5px;
+    vertical-align: middle;
+    margin: 0;
+}
+
+/* Chrome / Edge / Safari */
+#volume-control::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 10px;
+    height: 8px;
+    border-radius: 50%;
+    background: #33d49f;       
+    border: 2px solid #33d49f; 
+    cursor: pointer;
+}
